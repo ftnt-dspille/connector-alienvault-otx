@@ -1,6 +1,6 @@
 import json
 from datetime import datetime
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 from OTXv2 import OTXv2, IndicatorTypes
 from connectors.core.connector import ConnectorError, get_logger
@@ -21,34 +21,90 @@ class AlienVaultOTXClient:
             verify=verify_ssl
         )
 
-    def get_ioc_details(self, ioc_type: IOCType, ioc_value: str) -> Dict[str, Any]:
+    def _get_ioc_type(self, ioc_type_str: str) -> IOCType:
+        """
+        Convert string to IOCType enum, handling case-insensitivity
+
+        Args:
+            ioc_type_str: String representation of IOC type
+
+        Returns:
+            IOCType enum value
+
+        Raises:
+            ConnectorError if type is invalid
+        """
+        try:
+            # Create mapping of lowercase enum values to enum members
+            ioc_type_map = {t.value.lower(): t for t in IOCType}
+            # Look up using lowercase string
+            return ioc_type_map[ioc_type_str.lower()]
+        except KeyError:
+            valid_types = ", ".join(t.value for t in IOCType)
+            raise ConnectorError(f"Invalid IOC type: {ioc_type_str}. Valid types are: {valid_types}")
+
+    def _validate_sections(self, ioc_type_enum: IOCType, requested_sections: List[str]) -> List[str]:
+        """
+        Validate and filter requested sections against available sections for IOC type
+
+        Args:
+            ioc_type_enum: IOCType enum value
+            requested_sections: List of sections to validate
+
+        Returns:
+            List of valid sections
+
+        Raises:
+            ConnectorError if any requested sections are invalid
+        """
+        available_sections = set(IOC_CONFIG[ioc_type_enum]['sections'])
+        requested_set = set(s.lower() for s in requested_sections)
+
+        invalid_sections = requested_set - set(s.lower() for s in available_sections)
+        if invalid_sections:
+            valid_sections = ", ".join(available_sections)
+            raise ConnectorError(
+                f"Invalid sections for {ioc_type_enum.value}: {', '.join(invalid_sections)}. "
+                f"Valid sections are: {valid_sections}"
+            )
+
+        # Return the original case versions of the requested sections
+        return [s for s in available_sections if s.lower() in requested_set]
+
+    def get_ioc_details(self, ioc_type: str, ioc_value: str, sections: Optional[List[str]] = None) -> Dict[str, Any]:
         """
         Get comprehensive details for an IOC
 
         Args:
             ioc_type: Type of the IOC (IP, domain, URL, etc.)
             ioc_value: The actual IOC value to look up
+            sections: Optional list of sections to query. If None, queries all available sections.
 
         Returns:
             Dict containing all available information about the IOC
         """
-        ioc_config = IOC_CONFIG.get(ioc_type)
+        ioc_type_enum = self._get_ioc_type(ioc_type)
+
+        ioc_config = IOC_CONFIG.get(ioc_type_enum)
         if not ioc_config:
             raise ConnectorError(f"Unsupported IOC type: {ioc_type}")
 
+        # Determine which sections to query
+        sections_to_query = self._validate_sections(ioc_type_enum, sections) if sections else ioc_config['sections']
+
         # For file hashes, determine the hash type based on length
-        if ioc_type == IOCType.FILE_HASH:
+        if ioc_type_enum == IOCType.FILE_HASH:
             hash_type = self._get_hash_type(ioc_value)
             indicator_type = ioc_config['types'][hash_type]
         # For IPs, determine if IPv4 or IPv6
-        elif ioc_type == IOCType.IP:
+        elif ioc_type_enum == IOCType.IP:
             ip_type = 'ipv6' if ':' in ioc_value else 'ipv4'
             indicator_type = ioc_config['types'][ip_type]
         else:
             indicator_type = next(iter(ioc_config['types'].values()))
 
         results = {}
-        for section in ioc_config['sections']:
+        for section in sections_to_query:
             try:
                 result = self.client.get_indicator_details_by_section(
                     indicator_type,
@@ -61,6 +117,8 @@ class AlienVaultOTXClient:
                 logger.warning(
                     f"Error getting {section} data for {ioc_value}: {str(e)}")
                 continue
+
+        return results
 
     def _get_hash_type(self, hash_value: str) -> str:
         """Determine hash type based on length"""

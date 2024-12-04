@@ -20,10 +20,6 @@ class AlienVaultOTXConnector(Connector):
         Execute connector operations
         """
         try:
-            connector_info = {
-                "connector_name": self._info_json.get('name'),
-                "connector_version": self._info_json.get('version')
-            }
 
             operation_func = operations.get(operation)
             if not operation_func:
@@ -31,7 +27,7 @@ class AlienVaultOTXConnector(Connector):
                 raise ConnectorError(f'Unsupported operation: {operation}')
 
             client = AlienVaultOTXClient(config)
-            return operation_func(client, params, connector_info)
+            return operation_func(client, params)
 
         except Exception as err:
             logger.error(f'Error occurred: {str(err)}')

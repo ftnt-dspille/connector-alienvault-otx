@@ -1,25 +1,25 @@
 {
     "name": "alienvault-otx",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "label": "AlienVault-OTX",
-    "description": "AlienVault-OTX is an open source of Indicators of Compromise (IOCs) supported by the community.This connector provides actions Get IP Reputation, Create Pulse, Get Domain Reputation, etc",
-    "publisher": "",
+    "description": "AlienVault Open Threat Exchange (OTX) is a global threat intelligence sharing platform. This connector enables searching and managing threat intelligence including IOCs, pulses, and indicators.",
+    "publisher": "Fortinet",
+    "cs_compatible": true,
+    "category": "Threat Intelligence",
     "icon_small_name": "small.png",
     "icon_large_name": "large.png",
-    "id": 10,
     "configuration": {
         "fields": [
             {
-                "title": "Server Address",
-                "tooltip": "Address of the AlienVault-OTX server",
-                "placeholder": "e.g https://otx.alienvault.com",
+                "title": "Server URL",
                 "required": true,
                 "editable": true,
                 "visible": true,
                 "type": "text",
                 "name": "url",
                 "value": "https://otx.alienvault.com",
-                "description": "Address of the AlienVault-OTX server to which you will connect and perform the automated operations."
+                "description": "URL of the AlienVault OTX server",
+                "placeholder": "https://otx.alienvault.com"
             },
             {
                 "title": "API Key",
@@ -28,7 +28,7 @@
                 "visible": true,
                 "type": "password",
                 "name": "api_key",
-                "description": "API key configured for your account to access the AlienVault-OTX server."
+                "description": "API key for authenticating with AlienVault OTX"
             },
             {
                 "title": "Verify SSL",
@@ -38,1447 +38,333 @@
                 "type": "checkbox",
                 "name": "verify_ssl",
                 "value": true,
-                "description": "Specifies whether the SSL certificate for the server is to be verified or not.By default, this option is set as True."
+                "description": "Verify SSL certificate when making HTTPS requests"
             }
         ]
     },
     "operations": [
         {
+            "operation": "lookup_ioc",
+            "title": "Lookup IOC",
+            "description": "Look up details about an Indicator of Compromise (IOC)",
+            "category": "investigation",
+            "annotation": "lookup_ioc",
+            "parameters": [
+                {
+                    "title": "IOC Type",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "select",
+                    "options": [
+                        "ip",
+                        "domain",
+                        "url",
+                        "file_hash",
+                        "hostname"
+                    ],
+                    "name": "ioc_type",
+                    "description": "Type of IOC to look up"
+                },
+                {
+                    "title": "IOC Value",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "ioc_value",
+                    "description": "Value of the IOC to look up"
+                },
+                {
+                    "title": "Sections",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "sections",
+                    "description": "Optional comma-separated list of sections to query (e.g., 'general,reputation,geo'). If empty, queries all available sections.",
+                    "tooltip": "Available sections: ['general', 'reputation', 'geo', 'malware', 'url_list', 'passive_dns']",
+                    "placeholder": "general,reputation,geo"
+                }
+            ]
+        },
+        {
+            "operation": "get_all_indicators",
+            "title": "Get All Indicators",
+            "description": "Retrieve all indicators with optional filtering",
+            "category": "investigation",
+            "annotation": "get_indicators",
+            "parameters": [
+                {
+                    "title": "Modified Since",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "datetime",
+                    "name": "from_time",
+                    "description": "Only return indicators modified after this time"
+                },
+                {
+                    "title": "Indicator Types",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "multiselect",
+                    "options": [
+                        "IPv4",
+                        "IPv6",
+                        "Domain",
+                        "Hostname",
+                        "URL",
+                        "FileHash-MD5",
+                        "FileHash-SHA1",
+                        "FileHash-SHA256"
+                    ],
+                    "name": "indicator_type",
+                    "description": "Types of indicators to retrieve"
+                },
+                {
+                    "title": "Limit",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "number",
+                    "name": "limit",
+                    "value": 50,
+                    "description": "Maximum number of indicators to return"
+                },
+                {
+                    "title": "Export JSON",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "checkbox",
+                    "name": "export_json",
+                    "value": false,
+                    "description": "Export results to JSON file"
+                }
+            ]
+        },
+        {
+            "operation": "get_pulse_details",
+            "title": "Get Pulse Details",
+            "description": "Retrieve detailed information about a specific pulse",
+            "category": "investigation",
+            "annotation": "get_pulse",
+            "parameters": [
+                {
+                    "title": "Pulse ID",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "pulse_id",
+                    "description": "ID of the pulse to retrieve details for"
+                }
+            ]
+        },
+        {
+            "operation": "get_pulse_indicators",
+            "title": "Get Pulse Indicators",
+            "description": "Retrieve all indicators associated with a specific pulse",
+            "category": "investigation",
+            "annotation": "get_indicators",
+            "parameters": [
+                {
+                    "title": "Pulse ID",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "pulse_id",
+                    "description": "ID of the pulse to retrieve indicators from"
+                },
+                {
+                    "title": "Include Inactive",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "checkbox",
+                    "name": "include_inactive",
+                    "value": false,
+                    "description": "Include inactive indicators in results"
+                },
+                {
+                    "title": "Limit",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "number",
+                    "name": "limit",
+                    "value": 1000,
+                    "description": "Maximum number of indicators to return"
+                }
+            ]
+        },
+        {
+            "operation": "get_shared_indicator_pulses",
+            "title": "Get Related Pulses",
+            "description": "Retrieve pulses that share indicators with a specified pulse",
+            "category": "investigation",
+            "annotation": "get_pulses",
+            "parameters": [
+                {
+                    "title": "Pulse ID",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "pulse_id",
+                    "description": "ID of the pulse to find related pulses for"
+                },
+                {
+                    "title": "Page Number",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "number",
+                    "name": "page_number",
+                    "value": 1,
+                    "description": "Page number for paginated results"
+                }
+            ]
+        },
+        {
+            "operation": "get_subscribed_pulses",
+            "title": "Get Subscribed Pulses",
+            "description": "Retrieve all pulses the user is subscribed to",
+            "category": "investigation",
+            "annotation": "get_pulses",
+            "parameters": [
+                {
+                    "title": "Modified Since",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "datetime",
+                    "name": "from_time",
+                    "description": "Only return pulses modified after this time"
+                },
+                {
+                    "title": "Limit",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "number",
+                    "name": "limit",
+                    "value": 50,
+                    "description": "Maximum number of pulses per page"
+                },
+                {
+                    "title": "Page",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "number",
+                    "name": "page",
+                    "value": 1,
+                    "description": "Page number for paginated results"
+                }
+            ]
+        },
+        {
             "operation": "create_pulse",
             "title": "Create Pulse",
+            "description": "Create a new pulse containing IOCs and threat data",
             "category": "investigation",
             "annotation": "create_pulse",
-            "description": "Create new pulse which contains a collection of IOCs targeted at a particular area.",
-            "output_schema": {
-                "subscribers_count": "",
-                "indicators": [
-                    {
-                        "access_type": "",
-                        "content": "",
-                        "access_groups": [],
-                        "access_reason": "",
-                        "is_active": "",
-                        "title": "",
-                        "type": "",
-                        "description": "",
-                        "expiration": "",
-                        "indicator": "",
-                        "role": ""
-                    }
-                ],
-                "name": "",
-                "group_ids": [],
-                "description": "",
-                "author_id": "",
-                "votes_count": "",
-                "subscribers": [],
-                "cloned_from": "",
-                "locked": "",
-                "references_count": "",
-                "validators_count": "",
-                "upvotes": [],
-                "downvotes": [],
-                "pulse_name": "",
-                "TLP": "",
-                "upvotes_count": "",
-                "validators": [],
-                "author_name": "",
-                "tags_count": "",
-                "active": "",
-                "followers_count": "",
-                "pulse_source": "",
-                "public": "",
-                "downvotes_count": "",
-                "comments_count": "",
-                "exported_by": [],
-                "extract_source": [],
-                "indicators_count": "",
-                "followers": [],
-                "references": [],
-                "export_count": "",
-                "industries": [],
-                "created": "",
-                "targeted_countries": [],
-                "revision": "",
-                "tags": [],
-                "modified": "",
-                "unsubscribed_users": [],
-                "adversary": "",
-                "id": ""
-            },
             "parameters": [
                 {
                     "title": "Name",
-                    "tooltip": "Name of the pulse that you want to create.",
                     "required": true,
                     "editable": true,
                     "visible": true,
                     "type": "text",
                     "name": "pulse_name",
-                    "description": "Name of the pulse that you want to create."
+                    "description": "Name of the pulse"
                 },
                 {
                     "title": "Description",
-                    "tooltip": "Brief description of the pulse that you want to create",
                     "required": false,
                     "editable": true,
                     "visible": true,
                     "type": "text",
                     "name": "pulse_des",
-                    "description": "(Optional) Brief description of the pulse that you want to create and the threat it addresses."
+                    "description": "Description of the pulse"
                 },
                 {
                     "title": "Indicators",
-                    "tooltip": "List of indicators that must be in the dict(dictionary format) e.g {'type':'' , 'indicator': '', 'description': ''}",
-                    "required": false,
+                    "required": true,
                     "editable": true,
                     "visible": true,
                     "type": "json",
                     "name": "indicator_list",
-                    "description": "(Optional) List of indicators that must be in the dict(dictionary format) and have a Key-Valuepair. Every object in the list must have at least the following three fields:{type: , indicator: , description: }"
+                    "description": "List of indicators in the pulse"
                 },
                 {
                     "title": "Tags",
-                    "tooltip": "List of tags that categorize the pulse in CSV/List Format",
-                    "description": "(Optional) List of tags that categorize the pulse that you want to create. For example, malware, phishing, hacking, etc. ",
                     "required": false,
                     "editable": true,
                     "visible": true,
                     "type": "text",
-                    "name": "tag"
+                    "name": "tag",
+                    "description": "Comma-separated list of tags"
                 },
                 {
                     "title": "References",
-                    "tooltip": "List of external references to associate with the pulse in CSV/List Format",
-                    "description": "(Optional) List of external references to associate with the pulse that you want to create.",
                     "required": false,
                     "editable": true,
                     "visible": true,
                     "type": "text",
-                    "name": "references"
+                    "name": "references",
+                    "description": "Comma-separated list of reference URLs"
                 },
                 {
                     "title": "Public",
-                    "tooltip": "Allow other users to see or subscribe to the pulse that you want to create",
                     "required": false,
                     "editable": true,
                     "visible": true,
                     "type": "checkbox",
                     "name": "public",
                     "value": true,
-                    "description": "Select this field to allow other users to see or subscribe to the pulse that you want to create.By default, this option is set as True."
+                    "description": "Make pulse publicly visible"
                 }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_ip_reputation",
-            "title": "Get IP Reputation",
-            "category": "investigation",
-            "annotation": "get_ip_reputation",
-            "description": "Retrieves the reputation for a specified IP based on parameters such as, the IP address that you have specified.",
-            "output_schema": {
-                "reputation": {
-                    "reputation_val": "",
-                    "country": "",
-                    "city": "",
-                    "reputation_rel_checked": "",
-                    "reputation_rel": "",
-                    "status": "",
-                    "matched_wl": [],
-                    "domains": [],
-                    "_id": {
-                        "$id": ""
-                    },
-                    "threat_score": "",
-                    "last_seen": "",
-                    "counts": {
-                        "Malware Domain": "",
-                        "Malware IP": ""
-                    },
-                    "address": "",
-                    "server_type": "",
-                    "activities": [
-                        {
-                            "data": {
-                                "md5": "",
-                                "file": "",
-                                "url": "",
-                                "domain": "",
-                                "vt": {
-                                    "Signature": ""
-                                }
-                            },
-                            "first_date": "",
-                            "name": "",
-                            "md5": "",
-                            "visible": "",
-                            "domain": "",
-                            "vt": "",
-                            "last_date": "",
-                            "status": "",
-                            "url": "",
-                            "source": "",
-                            "file": "",
-                            "data_key": ""
-                        }
-                    ],
-                    "first_seen": "",
-                    "lat": "",
-                    "up": "",
-                    "matched_bl": [],
-                    "date_added": {
-                        "sec": "",
-                        "usec": ""
-                    },
-                    "as": "",
-                    "allow_ping": "",
-                    "state": "",
-                    "lon": "",
-                    "reputation_val_checked": ""
-                }
-            },
-            "parameters": [
-                {
-                    "title": "Type",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "select",
-                    "options": [
-                        "IPv4",
-                        "IPv6"
-                    ],
-                    "name": "indicator_type",
-                    "value": "IPv4",
-                    "description": "Type of IP for which you want to retrieve reputation from AlienVault-OTX. Choose between IPv4 or IPv6."
-                },
-                {
-                    "title": "IP Address",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "ip_address",
-                    "description": "IP address for which you want to retrieve reputation from AlienVault-OTX."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_domain_reputation",
-            "title": "Get Domain Reputation",
-            "category": "investigation",
-            "annotation": "get_domain_reputation",
-            "description": "Retrieves the reputation for a specified domain based on parameters such as, the domain name that you have specified.",
-            "output_schema": {
-                "malware": {
-                    "count": "",
-                    "previous": "",
-                    "data": [
-                        {
-                            "datetime_int": "",
-                            "_id": "",
-                            "hash": ""
-                        }
-                    ],
-                    "size": "",
-                    "next": ""
-                },
-                "general": {
-                    "indicator": "",
-                    "alexa": "",
-                    "whois": "",
-                    "type": "",
-                    "pulse_info": {
-                        "count": "",
-                        "references": [],
-                        "pulses": []
-                    },
-                    "base_indicator": {},
-                    "validation": [
-                        {
-                            "source": "",
-                            "message": "",
-                            "name": ""
-                        }
-                    ],
-                    "sections": []
-                },
-                "geo": {
-                    "flag_url": "",
-                    "city_data": "",
-                    "city": "",
-                    "region": "",
-                    "charset": "",
-                    "area_code": "",
-                    "continent_code": "",
-                    "country_code3": "",
-                    "latitude": "",
-                    "postal_code": "",
-                    "longitude": "",
-                    "country_code": "",
-                    "country_name": "",
-                    "asn": "",
-                    "dma_code": "",
-                    "flag_title": ""
-                },
-                "url_list": {
-                    "has_next": "",
-                    "actual_size": "",
-                    "url_list": [
-                        {
-                            "date": "",
-                            "url": "",
-                            "domain": "",
-                            "hostname": "",
-                            "encoded": ""
-                        }
-                    ],
-                    "page_num": "",
-                    "limit": "",
-                    "full_size": "",
-                    "paged": ""
-                },
-                "passive_dns": {
-                    "passive_dns": [
-                        {
-                            "last": "",
-                            "indicator_link": "",
-                            "hostname": "",
-                            "address": "",
-                            "flag_url": "",
-                            "flag_title": "",
-                            "asset_type": "",
-                            "first": ""
-                        }
-                    ],
-                    "count": ""
-                },
-                "whois": {
-                    "count": "",
-                    "data": [
-                        {
-                            "value": "",
-                            "name": "",
-                            "key": ""
-                        }
-                    ],
-                    "related": [
-                        {
-                            "related_type": "",
-                            "domain": "",
-                            "related": ""
-                        }
-                    ]
-                }
-            },
-            "parameters": [
-                {
-                    "title": "Domain",
-                    "tooltip": "Name of the domain",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "domain",
-                    "description": "Name of the domain for which you want to retrieve reputation from AlienVault-OTX."
-                },
-                {
-                    "title": "Section",
-                    "tooltip": "Section of the indicator to get its details",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "select",
-                    "options": [
-                        "General",
-                        "Geo",
-                        "Malware",
-                        "URL List",
-                        "Passive DNS",
-                        "Whois"
-                    ],
-                    "name": "section",
-                    "value": "General",
-                    "description": "(Optional) Section of the indicator, domain in this case, whose details you want to retrieve from AlienVault-OTX.Choose from the following sections: General, Geo, Malware, URL List, Passive DNS, or Whois. For more information of the sections option, see https://otx.alienvault.com/api."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_url_reputation",
-            "title": "Get URL Reputation",
-            "category": "investigation",
-            "annotation": "get_url_reputation",
-            "description": "Retrieves the reputation for a specified URL based on the URL that you have specified.",
-            "output_schema": {
-                "url_list": {
-                    "flag_url": "",
-                    "city_data": "",
-                    "city": "",
-                    "url_list": [
-                        {
-                            "url": "",
-                            "httpcode": "",
-                            "secs": "",
-                            "params": {},
-                            "result": {
-                                "urlworker": {
-                                    "has_file_analysis": "",
-                                    "url": "",
-                                    "ip": "",
-                                    "filemagic": "",
-                                    "http_response": {
-                                        "CONTENT-LENGTH": "",
-                                        "ACCEPT-RANGES": "",
-                                        "VARY": "",
-                                        "SERVER": "",
-                                        "LAST-MODIFIED": "",
-                                        "CONNECTION": "",
-                                        "ETAG": "",
-                                        "DATE": "",
-                                        "CONTENT-TYPE": ""
-                                    },
-                                    "md5": ""
-                                }
-                            },
-                            "date": "",
-                            "deep_analysis": ""
-                        }
-                    ],
-                    "charset": "",
-                    "area_code": "",
-                    "continent_code": "",
-                    "country_code3": "",
-                    "latitude": "",
-                    "postal_code": "",
-                    "longitude": "",
-                    "country_code": "",
-                    "country_name": "",
-                    "net_loc": "",
-                    "region": "",
-                    "dma_code": "",
-                    "flag_title": ""
-                },
-                "general": {
-                    "indicator": "",
-                    "alexa": "",
-                    "whois": "",
-                    "sections": [],
-                    "hostname": "",
-                    "pulse_info": {
-                        "count": "",
-                        "references": [],
-                        "pulses": []
-                    },
-                    "domain": "",
-                    "base_indicator": {
-                        "indicator": "",
-                        "description": "",
-                        "title": "",
-                        "access_reason": "",
-                        "access_type": "",
-                        "content": "",
-                        "type": "",
-                        "id": ""
-                    },
-                    "type": "",
-                    "type_title": ""
-                }
-            },
-            "parameters": [
-                {
-                    "title": "URL",
-                    "tooltip": "URL for which you want to retrieve reputation",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "url",
-                    "description": "URL for which you want to retrieve reputation from AlienVault-OTX."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_file_reputation",
-            "title": "Get File Reputation",
-            "category": "investigation",
-            "annotation": "get_file_reputation",
-            "description": "Retrieves the reputation for a specified file based on parameters such as, the filehash that you have specified.",
-            "output_schema": {
-                "analysis": {
-                    "malware": {},
-                    "page_type": "",
-                    "analysis": {
-                        "info": {
-                            "results": {
-                                "sha1": "",
-                                "file_class": "",
-                                "file_type": "",
-                                "filesize": "",
-                                "ssdeep": "",
-                                "sha256": "",
-                                "md5": ""
-                            }
-                        },
-                        "hash": "",
-                        "plugins": {
-                            "cuckoo": {
-                                "result": {
-                                    "signatures": [
-                                        {
-                                            "new_data": [],
-                                            "confidence": "",
-                                            "families": [],
-                                            "severity": "",
-                                            "weight": "",
-                                            "name": "",
-                                            "alert": "",
-                                            "references": [],
-                                            "data": [],
-                                            "description": ""
-                                        }
-                                    ],
-                                    "network": {
-                                        "udp": [],
-                                        "icmp": [],
-                                        "http": [],
-                                        "smtp": [],
-                                        "tcp": [],
-                                        "hosts": [],
-                                        "pcap_sha256": "",
-                                        "dns": [
-                                            {
-                                                "request": "",
-                                                "type": "",
-                                                "answers": [
-                                                    {
-                                                        "type": "",
-                                                        "data": ""
-                                                    }
-                                                ]
-                                            }
-                                        ],
-                                        "domains": [],
-                                        "sorted_pcap_sha256": "",
-                                        "irc": []
-                                    },
-                                    "suricata": {},
-                                    "hostname": "",
-                                    "dropped": [
-                                        {
-                                            "yara": [],
-                                            "sha1": "",
-                                            "name": "",
-                                            "sha512": "",
-                                            "type": "",
-                                            "clamav": "",
-                                            "guest_paths": [],
-                                            "crc32": "",
-                                            "path": "",
-                                            "ssdeep": "",
-                                            "sha256": "",
-                                            "data": "",
-                                            "md5": "",
-                                            "size": ""
-                                        },
-                                        {
-                                            "yara": [],
-                                            "sha1": "",
-                                            "name": "",
-                                            "sha512": "",
-                                            "clamav": "",
-                                            "guest_paths": [
-                                                ""
-                                            ],
-                                            "crc32": "",
-                                            "path": "",
-                                            "ssdeep": "",
-                                            "sha256": "",
-                                            "type": "",
-                                            "md5": "",
-                                            "size": ""
-                                        }
-                                    ],
-                                    "behavior": {
-                                        "files": [],
-                                        "write_keys": [],
-                                        "keys": [],
-                                        "write_files": [],
-                                        "read_keys": [],
-                                        "delete_keys": [],
-                                        "read_files": [],
-                                        "mutexes": [],
-                                        "resolved_apis": [],
-                                        "delete_files": [],
-                                        "executed_commands": [],
-                                        "started_services": [],
-                                        "created_services": []
-                                    },
-                                    "sha256": "",
-                                    "virustotal": {
-                                        "scans": {},
-                                        "scan_id": "",
-                                        "sha1": "",
-                                        "resource": "",
-                                        "response_code": "",
-                                        "scan_date": "",
-                                        "results": [
-                                            {
-                                                "vendor": "",
-                                                "sig": ""
-                                            }
-                                        ],
-                                        "verbose_msg": "",
-                                        "permalink": "",
-                                        "total": "",
-                                        "positives": "",
-                                        "sha256": "",
-                                        "md5": ""
-                                    }
-                                }
-                            },
-                            "pe32info": {
-                                "process_time": "",
-                                "results": {
-                                    "pdbinfo": [],
-                                    "exports": [],
-                                    "richhash": "",
-                                    "imports": [
-                                        {
-                                            "address": "",
-                                            "name": "",
-                                            "dll": ""
-                                        }
-                                    ],
-                                    "signed": "0",
-                                    "resource_strings": [],
-                                    "version_information": [
-                                        {
-                                            "name": "",
-                                            "value": ""
-                                        }
-                                    ],
-                                    "pehash": "",
-                                    "certs": [],
-                                    "imphash": "",
-                                    "sections": [
-                                        {
-                                            "SizeOfRawData": "",
-                                            "entropy": "",
-                                            "Name": "",
-                                            "Misc_VirtualSize": "",
-                                            "VirtualAddress": ""
-                                        }
-                                    ],
-                                    "packers": [
-                                        ""
-                                    ]
-                                }
-                            },
-                            "adobemalwareclassifier": {
-                                "process_time": "",
-                                "results": {
-                                    "alerts": []
-                                }
-                            },
-                            "exiftool": {
-                                "process_time": "",
-                                "results": {
-                                    "Linker_Version": "",
-                                    "Product_Version_Number": "",
-                                    "Product_Version": "",
-                                    "Language_Code": "",
-                                    "PE_Type": "",
-                                    "File_Version": "",
-                                    "Legal_Copyright": "",
-                                    "File_Subtype": "",
-                                    "Company_Name": "",
-                                    "Original_Filename": "",
-                                    "Object_File_Type": "",
-                                    "File_Version_Number": "",
-                                    "Code_Size": "",
-                                    "Product_Name": "",
-                                    "OS_Version": "",
-                                    "Entry_Point": "",
-                                    "File_Description": "",
-                                    "Machine_Type": "",
-                                    "Uninitialized_Data_Size": "",
-                                    "Character_Set": "",
-                                    "MIME_Type": "",
-                                    "Subsystem": "",
-                                    "Subsystem_Version": "",
-                                    "Image_Version": "",
-                                    "File_OS": "",
-                                    "File_Inode_Change_Date/Time": "",
-                                    "Internal_Name": "",
-                                    "Time_Stamp": "",
-                                    "Initialized_Data_Size": "",
-                                    "File_Flags": "",
-                                    "File_Flags_Mask": ""
-                                }
-                            },
-                            "clamav": {
-                                "process_time": "",
-                                "results": {}
-                            },
-                            "yarad": {
-                                "process_time": "",
-                                "results": {
-                                    "detection": []
-                                }
-                            },
-                            "disa_entrypoint": {
-                                "process_time": "",
-                                "results": {
-                                    "error_disa": "",
-                                    "instructions": []
-                                }
-                            },
-                            "peanomal": {
-                                "process_time": "",
-                                "results": {
-                                    "detection": [
-                                        {
-                                            "name": "",
-                                            "value": ""
-                                        }
-                                    ],
-                                    "anomalies": ""
-                                }
-                            },
-                            "avg": {
-                                "process_time": "",
-                                "results": {}
-                            }
-                        },
-                        "datetime_int": "",
-                        "_id": "",
-                        "metadata": {}
-                    }
-                },
-                "general": {
-                    "indicator": "",
-                    "sections": [],
-                    "pulse_info": {
-                        "count": "",
-                        "references": [],
-                        "pulses": []
-                    },
-                    "base_indicator": {},
-                    "validation": [],
-                    "type": "",
-                    "type_title": ""
-                }
-            },
-            "parameters": [
-                {
-                    "title": "Filehash",
-                    "tooltip": "Enter SHA1/MD5/SHA256 of file to get its reputation",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "file_hash",
-                    "description": "Value of the filehash for which you want to retrieve reputation from AlienVault-OTX."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_hostname_reputation",
-            "title": "Get Hostname Reputation",
-            "category": "investigation",
-            "annotation": "get_hostname_reputation",
-            "description": "Retrieves the reputation for a specified host based on parameters such as, the hostname that you have specified.",
-            "output_schema": {
-                "geo": {
-                    "flag_url": "",
-                    "city_data": "",
-                    "city": "",
-                    "region": "",
-                    "charset": "",
-                    "area_code": "",
-                    "continent_code": "",
-                    "country_code3": "",
-                    "latitude": "",
-                    "postal_code": "",
-                    "longitude": "",
-                    "country_code": "",
-                    "country_name": "",
-                    "asn": "",
-                    "dma_code": "",
-                    "flag_title": ""
-                },
-                "malware": {
-                    "count": "",
-                    "previous": "",
-                    "data": [
-                        {
-                            "datetime_int": "",
-                            "_id": "",
-                            "hash": ""
-                        }
-                    ],
-                    "size": "",
-                    "next": ""
-                },
-                "general": {
-                    "indicator": "",
-                    "alexa": "",
-                    "whois": "",
-                    "type_title": "",
-                    "base_indicator": {
-                        "indicator": "",
-                        "description": "",
-                        "title": "",
-                        "access_reason": "",
-                        "access_type": "",
-                        "content": "",
-                        "type": "",
-                        "id": ""
-                    },
-                    "pulse_info": {
-                        "count": "",
-                        "references": [],
-                        "pulses": []
-                    },
-                    "domain": "",
-                    "type": "",
-                    "validation": [],
-                    "sections": []
-                },
-                "url_list": {
-                    "has_next": "",
-                    "actual_size": "",
-                    "url_list": [
-                        {
-                            "date": "",
-                            "url": "",
-                            "domain": "",
-                            "hostname": "",
-                            "encoded": ""
-                        }
-                    ],
-                    "page_num": "",
-                    "limit": "",
-                    "full_size": "",
-                    "paged": ""
-                },
-                "passive_dns": {
-                    "passive_dns": [
-                        {
-                            "last": "",
-                            "indicator_link": "",
-                            "hostname": "",
-                            "address": "",
-                            "flag_url": "",
-                            "flag_title": "",
-                            "asset_type": "",
-                            "first": ""
-                        }
-                    ],
-                    "count": ""
-                }
-            },
-            "parameters": [
-                {
-                    "title": "Hostname",
-                    "tooltip": "Name of the host for which you want to retrieve reputation",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "hostname",
-                    "description": "Name of the host for which you want to retrieve reputation from AlienVault-OTX."
-                },
-                {
-                    "title": "Section",
-                    "tooltip": "Section of the indicator to get in response",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "select",
-                    "options": [
-                        "General",
-                        "Geo",
-                        "Malware",
-                        "URL List",
-                        "Passive DNS"
-                    ],
-                    "name": "section",
-                    "value": "General",
-                    "description": "(Optional) Section of the indicator, the hostname in this case, whose details you want to retrieve from AlienVault-OTX.Choose from the following sections: General, Geo, Malware, URL List, or Passive DNS. For more information about the sections option, see https://otx.alienvault.com/api."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_all_indicators",
-            "title": "Get All Indicators",
-            "category": "investigation",
-            "annotation": "get_indicators",
-            "description": "Retrieves a list of all indicators based on various parameters such as indicator type and value that you have specified.",
-            "conditional_output_schema": [
-                {
-                    "condition": "{{export_json === true}}",
-                    "output_schema": {
-                        "id": "",
-                        "@id": "",
-                        "file": {
-                            "id": "",
-                            "@id": "",
-                            "file": [],
-                            "size": "",
-                            "@type": "",
-                            "@context": "",
-                            "filename": "",
-                            "metadata": [],
-                            "mimeType": "",
-                            "thumbnail": "",
-                            "uploadDate": ""
-                        },
-                        "name": "",
-                        "type": "",
-                        "@type": "",
-                        "@context": "",
-                        "createDate": "",
-                        "createUser": {
-                            "id": "",
-                            "@id": "",
-                            "name": "",
-                            "@type": "",
-                            "avatar": "",
-                            "userId": "",
-                            "userType": "",
-                            "@settings": "",
-                            "createDate": "",
-                            "createUser": "",
-                            "modifyDate": "",
-                            "modifyUser": ""
-                        },
-                        "modifyDate": "",
-                        "modifyUser": {
-                            "id": "",
-                            "@id": "",
-                            "name": "",
-                            "@type": "",
-                            "avatar": "",
-                            "userId": "",
-                            "userType": "",
-                            "@settings": "",
-                            "createDate": "",
-                            "createUser": "",
-                            "modifyDate": "",
-                            "modifyUser": ""
-                        },
-                        "recordTags": "",
-                        "description": ""
-                    }
-                },
-                {
-                    "condition": "{{export_json === false}}",
-                    "output_schema": {
-                        "next": "",
-                        "count": "",
-                        "results": [
-                            {
-                                "id": "",
-                                "type": "",
-                                "title": "",
-                                "content": "",
-                                "indicator": "",
-                                "description": ""
-                            }
-                        ],
-                        "previous": ""
-                    }
-                }
-            ],
-            "parameters": [
-                {
-                    "title": "Indicator Type",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "multiselect",
-                    "name": "indicator_type",
-                    "options": [
-                        "IPv4",
-                        "IPv6",
-                        "CIDR",
-                        "Domain",
-                        "Hostname",
-                        "URL",
-                        "URI",
-                        "Email",
-                        "CVE",
-                        "FileHash-MD5",
-                        "FileHash-SHA1",
-                        "FileHash-SHA256",
-                        "FileHash-IMPHASH",
-                        "FileHash-PEHASH",
-                        "FilePath",
-                        "Mutex"
-                    ],
-                    "value": "IPv4",
-                    "description": "(Optional) Type of indicator whose details you want to retrieve from AlienVault-OTX.Choose from the following indicator types: IPv4, IPv6, CIDR, Domain, Hostname, URL, URI, Email, CVE, FileHash-MD5, FileHash-SHA1, FileHash-SHA256, FileHash-IMPHASH, FileHash-PEHASH, FilePath, or Mutex."
-                },
-                {
-                    "title": "Number of Records",
-                    "description": "(Optional) Number of records that the operation should include per page.",
-                    "tooltip": "Number of records to include in response",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "limit",
-                    "value": 20
-                },
-                {
-                    "title": "Page Number",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "page",
-                    "value": 1,
-                    "description": "(Optional) Page number from which you want to retrieve records."
-                },
-                {
-                    "title": "From",
-                    "tooltip": "Datetime from which you want to retrieve indicators. Note: to avoid 'Exceeded maximum number of retries' error use latest date",
-                    "description": "(Optional) Datetime from which you want to retrieve indicators. The datetime must be in the ISO format (UTC). If you specify the datetime then only those indicators that are created or modified later then the specified datetime are retrieved. ",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "datetime",
-                    "name": "from_time"
-                },
-                {
-                    "title": "Export In JSON",
-                    "tooltip": "Export the complete result in the JSON format and save the result in the Attachment module in FortiSOAR",
-                    "description": "Select this option to export the complete result in the JSON format and save the result in the Attachment module in FortiSOAR\u2122.By default, this option is set as True.",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "checkbox",
-                    "name": "export_json",
-                    "value": true
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_pulse_indicators",
-            "title": "Get Pulse Indicators",
-            "category": "investigation",
-            "annotation": "get_indicators",
-            "description": "Retrieves a list of all indicators based on the pulse ID that you have specified.",
-            "output_schema": [
-                {
-                    "description": "",
-                    "content": "",
-                    "type": "",
-                    "title": "",
-                    "created": "",
-                    "indicator": "",
-                    "id": "",
-                    "slug": "",
-                    "pulse_key": ""
-                }
-            ],
-            "parameters": [
-                {
-                    "title": "Pulse ID",
-                    "tooltip": "ID of the pulse to get its indicators",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "pulse_id",
-                    "description": "ID of the pulse based on which you want to retrieve the list of all indicators from AlienVault-OTX."
-                },
-                {
-                    "title": "Include Inactive",
-                    "tooltip": "Select this box if you wants to include inactive indicators into the response",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "checkbox",
-                    "value": false,
-                    "name": "include_inactive",
-                    "description": "Select this box if you wants to include inactive indicators into the response. Default is set to False"
-                },
-                {
-                    "title": "Limit",
-                    "tooltip": "Number of items to include in the response",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "limit",
-                    "value": 1000,
-                    "description": "Number of items to include in the response. Default limit is 1000"
-                },
-                {
-                    "title": "Page Number",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "page",
-                    "value": 1,
-                    "description": "(Optional) Page number from which you want to retrieve records."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_pulse_details",
-            "title": "Get Pulse Details",
-            "category": "investigation",
-            "annotation": "get_pulse",
-            "description": "Retrieves details about a pulse based on the pulse ID that you have specified.",
-            "output_schema": {
-                "public": "",
-                "modified": "",
-                "name": "",
-                "author_name": "",
-                "created": "",
-                "tags": [],
-                "references": [],
-                "id": "",
-                "TLP": "",
-                "description": "",
-                "targeted_countries": [],
-                "revision": "",
-                "adversary": "",
-                "industries": [],
-                "indicators": [
-                    {
-                        "description": "",
-                        "access_groups": [],
-                        "created": "",
-                        "expiration": "",
-                        "id": "",
-                        "indicator": "",
-                        "content": "",
-                        "role": "",
-                        "access_type": "",
-                        "observations": "",
-                        "title": "",
-                        "is_active": "",
-                        "type": "",
-                        "access_reason": ""
-                    }
-                ]
-            },
-            "parameters": [
-                {
-                    "title": "Pulse ID",
-                    "tooltip": "ID of pulse whose details you want to retrieve",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "pulse_id",
-                    "description": "ID of pulse whose details you want to retrieve from AlienVault-OTX."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_shared_indicator_pulses",
-            "title": "Get Related Pulses",
-            "category": "investigation",
-            "annotation": "get_pulses",
-            "description": "Retrieves a list of pulses that share an indicator with the pulse that you have specified using the pulse ID.",
-            "output_schema": {
-                "count": "",
-                "previous": "",
-                "next": "",
-                "results": [
-                    {
-                        "public": "",
-                        "id": "",
-                        "industries": [],
-                        "name": "",
-                        "adversary": "",
-                        "TLP": "",
-                        "description": "",
-                        "created": "",
-                        "indicators": [
-                            {
-                                "id": "",
-                                "description": "",
-                                "created": "",
-                                "content": "",
-                                "indicator": "",
-                                "type": "",
-                                "title": ""
-                            }
-                        ],
-                        "author_name": "",
-                        "references": [],
-                        "tags": [],
-                        "revision": "",
-                        "targeted_countries": [],
-                        "modified": ""
-                    }
-                ]
-            },
-            "parameters": [
-                {
-                    "title": "Pulse ID",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "pulse_id",
-                    "description": "ID of pulse based on which you want to retrieve related pulses, i.e. pulses that share an indicator, from AlienVault-OTX."
-                },
-                {
-                    "title": "Page Number",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "page_number",
-                    "value": 1,
-                    "description": "(Optional) Page number from which you want to retrieve records."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "get_subscribed_pulses",
-            "title": "Get Subscribed Pulses",
-            "category": "investigation",
-            "annotation": "get_pulses",
-            "description": "Retrieves a list of all subscribed pulses based on various parameters such as datetime that you have specified..",
-            "output_schema": {
-                "previous": "",
-                "count": "",
-                "next": "",
-                "results": [
-                    {
-                        "id": "",
-                        "created": "",
-                        "industries": [],
-                        "targeted_countries": [],
-                        "adversary": "",
-                        "indicators": [
-                            {
-                                "id": "",
-                                "type": "",
-                                "created": "",
-                                "description": "",
-                                "content": "",
-                                "title": "",
-                                "indicator": ""
-                            }
-                        ],
-                        "public": "",
-                        "author_name": "",
-                        "tlp": "",
-                        "references": [],
-                        "modified": "",
-                        "description": "",
-                        "extract_source": [],
-                        "revision": "",
-                        "tags": [],
-                        "name": ""
-                    }
-                ]
-            },
-            "parameters": [
-                {
-                    "title": "Number of Records",
-                    "tooltip": "Number of records to include per page, max value is 50 per page",
-                    "description": "Number of records that the operation should include per page. Maximum value is 50",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "limit",
-                    "value": 20
-                },
-                {
-                    "title": "Page Number",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "page",
-                    "value": 1,
-                    "description": "(Optional) Page number from which you want to retrieve records."
-                },
-                {
-                    "title": "From",
-                    "tooltip": "Datetime from which you want to retrieve pulses.",
-                    "description": "(Optional) Datetime from which you want to retrieve pulses. The datetime must be in the ISO format (UTC). If you specify the datetime then only those pulses that are created or modified later then the specified datetime are retrieved.",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "datetime",
-                    "name": "from_time"
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "run_query",
-            "title": "Run Query",
-            "category": "investigation",
-            "annotation": "run_query",
-            "description": "Runs a query that you have specified and fetches data from your AlienVault-OTX instance, based on the input filters.",
-            "output_schema": "",
-            "parameters": [
-                {
-                    "title": "URL",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "query_url",
-                    "description": "URL of the input query.For example, https://otx.alienvault.com/api/v1/indicators/export?types=IPv6&limit=10&page=1.For more information, see the API document at https://otx.alienvault.com/api."
-                }
-            ],
-            "enabled": true
+            ]
         },
         {
             "operation": "search_pulses",
             "title": "Search Pulses",
-            "description": "Searches for pulses that match the text that you have specified in the input parameters.",
+            "description": "Search for pulses by keyword",
             "category": "investigation",
-            "annotation": "search_pulse",
-            "output_schema": {
-                "exact_match": "",
-                "next": "",
-                "results": [
-                    {
-                        "created": "",
-                        "TLP": "",
-                        "author_name": "",
-                        "industries": [],
-                        "revision": "",
-                        "id": "",
-                        "tags": [],
-                        "indicators": [
-                            {
-                                "created": "",
-                                "indicator": "",
-                                "type": "",
-                                "content": "",
-                                "id": "",
-                                "title": "",
-                                "description": ""
-                            }
-                        ],
-                        "description": "",
-                        "name": "",
-                        "modified": "",
-                        "references": [],
-                        "public": "",
-                        "adversary": "",
-                        "targeted_countries": []
-                    }
-                ],
-                "count": "",
-                "previous": ""
-            },
+            "annotation": "search_pulses",
             "parameters": [
                 {
-                    "title": "Text",
-                    "tooltip": "Input text for pulses that you want to search for",
+                    "title": "Search Query",
                     "required": true,
                     "editable": true,
                     "visible": true,
                     "type": "text",
                     "name": "user_text",
-                    "description": "Pulses that you want to search for on AlienVault-OTX"
+                    "description": "Text to search for in pulses"
                 },
                 {
-                    "title": "Number of Records",
-                    "tooltip": "Number of records to return in response. Default set to 50 and max value is 100 per page",
+                    "title": "Limit",
                     "required": false,
                     "editable": true,
                     "visible": true,
-                    "type": "integer",
+                    "type": "number",
                     "name": "limit",
                     "value": 50,
-                    "description": "(Optional) Number of records that the operation should include per page. Default set to 50 and max value is 100 per page"
-                },
-                {
-                    "title": "Page Number",
-                    "tooltip": "Page number from which you want to retrieve records",
-                    "required": false,
-                    "editable": true,
-                    "visible": true,
-                    "type": "integer",
-                    "name": "page",
-                    "value": 1,
-                    "description": "(Optional) Page number from which you want to retrieve records."
+                    "description": "Maximum number of results to return"
                 }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "subscribe_pulse",
-            "title": "Subscribe to Pulse",
-            "category": "investigation",
-            "annotation": "subscribe_pulse",
-            "description": "Subscribes to a particular pulse based on the pulse ID that you have specified.",
-            "output_schema": {
-                "status": "",
-                "subscriber_count": ""
-            },
-            "parameters": [
-                {
-                    "title": "Pulse ID",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "pulse_id",
-                    "description": "ID of pulse to which you want to subscribe."
-                }
-            ],
-            "enabled": true
-        },
-        {
-            "operation": "unsubscribe_pulse",
-            "title": "Unsubscribe from Pulse",
-            "category": "investigation",
-            "annotation": "unsubscribe_pulse",
-            "description": "Unsubscribes from a particular pulse based on the pulse ID that you have specified.",
-            "output_schema": {
-                "status": "",
-                "subscriber_count": ""
-            },
-            "parameters": [
-                {
-                    "title": "Pulse ID",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "text",
-                    "name": "pulse_id",
-                    "description": "ID of pulse from which you want to unsubscribe."
-                }
-            ],
-            "enabled": true
+            ]
         },
         {
             "operation": "user_action",
             "title": "User Actions",
-            "description": "Allows you to perform actions, such as follow, subscribe, etc for a specified user on the AlienVault-OTX server based on the username that you have specified.",
-            "output_schema": {
-                "status": ""
-            },
+            "description": "Perform actions related to users (follow/unfollow/subscribe/unsubscribe)",
+            "category": "investigation",
+            "annotation": "user_action",
             "parameters": [
                 {
                     "title": "Username",
@@ -1487,7 +373,7 @@
                     "visible": true,
                     "type": "text",
                     "name": "username",
-                    "description": "Name of the user on whom you want to perform the selected action."
+                    "description": "Username to perform action on"
                 },
                 {
                     "title": "Action",
@@ -1495,34 +381,71 @@
                     "editable": true,
                     "visible": true,
                     "type": "select",
-                    "name": "user_action",
                     "options": [
                         "Subscribe",
                         "Unsubscribe",
                         "Follow",
                         "Unfollow"
                     ],
-                    "description": "Action that you want to perform on the select user. Choose from the following actions: Subscribe, Unsubscribe, Follow, or Unfollow."
+                    "name": "user_action",
+                    "description": "Action to perform on the user"
                 }
-            ],
-            "enabled": true
-        }
-    ],
-    "category": "Threat Intelligence",
-    "contributor": null,
-    "active": true,
-    "cs_compatible": true,
-    "system": false,
-    "playbook_collections": [
+            ]
+        },
         {
-            "@id": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
-            "name": "Sample - AlienVault-OTX - 1.0.2",
-            "image": "/api/3/images/56a2dbe5-9fd2-4d75-8669-af7c34b290c3",
-            "description": "Sample playbooks for \"AlienVault-OTX\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete."
+            "operation": "subscribe_pulse",
+            "title": "Subscribe to Pulse",
+            "description": "Subscribe to a specific pulse",
+            "category": "investigation",
+            "annotation": "subscribe_pulse",
+            "parameters": [
+                {
+                    "title": "Pulse ID",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "pulse_id",
+                    "description": "ID of the pulse to subscribe to"
+                }
+            ]
+        },
+        {
+            "operation": "unsubscribe_pulse",
+            "title": "Unsubscribe from Pulse",
+            "description": "Unsubscribe from a specific pulse",
+            "category": "investigation",
+            "annotation": "unsubscribe_pulse",
+            "parameters": [
+                {
+                    "title": "Pulse ID",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "pulse_id",
+                    "description": "ID of the pulse to unsubscribe from"
+                }
+            ]
+        },
+        {
+            "operation": "run_query",
+            "title": "Run Query",
+            "description": "Execute a custom API query",
+            "category": "investigation",
+            "annotation": "run_query",
+            "parameters": [
+                {
+                    "title": "Query URL",
+                    "required": true,
+                    "editable": true,
+                    "visible": true,
+                    "type": "text",
+                    "name": "query_url",
+                    "description": "Full URL for the API query",
+                    "placeholder": "https://otx.alienvault.com/api/v1/indicators/..."
+                }
+            ]
         }
-    ],
-    "icon_small": "data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3NpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQwIDc5LjE2MDQ1MSwgMjAxNy8wNS8wNi0wMTowODoyMSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1MDNhYTZiMy0zYzEzLTQ5YzEtODNiZi00MThjZWIxM2VhNTIiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RTU2RDNGNTkwNEQ5MTFFODkwODFDMkFFMEM5ODVCOEMiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RTU2RDNGNTgwNEQ5MTFFODkwODFDMkFFMEM5ODVCOEMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChNYWNpbnRvc2gpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6YzBmODQ1MjYtZjE0YS00NzBhLWFiYTMtMjk1ODZkY2U5OTZhIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjUwM2FhNmIzLTNjMTMtNDljMS04M2JmLTQxOGNlYjEzZWE1MiIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/Pka2LX4AAAOUSURBVHja7FZbTBRXGD6X2dmdXfeCi9AVBJQKlC4W2qbiQrUE0F5Sq32CJ01jQvESbZs+NCFt0jZp06QaJWlUNIXGF5PGtCoxoILQptGERFCRImpdhC0i7rKIuzs7M+f0n52FRkIffWn2ZDKZ81/O91++/2Qw5xw9y0XQM14pgBRACgAhYSrmHwh2qCy2qNpEJIS48t9ajviiviA3U9vL7neF7kDLQPB0sWsjiEQiYUwSWiSzCEb4z3AXwaTIWSNSq6zNMq6BM0bEItgVLXotdMZCHfl2n+4AwWITfMADZuDbHzylcVWI88hry+o3534GFqNPBn6baANpeUZdgcMHkl/8X1uo3ZdZf2Xy5615TXiupBcDR8rcb4uCbYmwtDZrpyEcCvc+iNze4NlumPG7CIIgmBOVybC/Fur86mrphbED3YHmb/srLk+eBCGoNK5oTG0b2dUxdsg4qHei9djwhwqXGVMYV8Dm/PgPQ+GeezN9Kpdbhnf0TLTGtFnIBPLQoTCm8D7t/zKqIklAEkUqR7/6P9c5gKmixdLMy6uWN1wIfK/yOETWOb6/IrMu0/I89MZErdBCh5hxJ3wlGB+TqCPdnCNrj4fDv5uwlGQRZMQR81i93qXVcLTCUJFz/UqHL663gRpRb8reMxUdGwx13Z65PDp7/a0Ve41Ocq55bAV/zfQF4/ffy2kqdb8zGbsrEuvKJWUGNYSEHQOUKs+OVfZXT9zZ91gJNhb9BP2getOgXbpNtvXF0vSt7aPfiNRW7KrOt5cn2cKRGUsRFi50VEK6IpVecFaF5HFKxCRNE0Z60x/G7o2E/8iyeoEtXYGjAhFzbC8BHwgWDNM3sz/+buB1xtFHJef+nSNCA9FbXlc1uP840uAW8+wmt1vKvf/kuoDFJICxXknffHDw/atT7RihAue6T9d0LKB2kbNilaNS1mZK0mrmhXEtUux64+b0pWWWPOCby+zpf9T+nLUw3762b+qUDgB1FIglwWLxE+/ZtpHdQIAPCg6bDCExG4EkFt6S+0WcRedzEoiJYhEqWZJWa3AXirNtdbPhkjCDwzG9EToHUwcbgk1ZNi+UrOfvVk0nDB6a7qJYEBMTCz5wFgjn+IqHw72S4OIcmAG+ApAFeHEpcByYrWunu30Z27B/FoarNc7kuVsJJ0fdiBHreah8/jJ4SgtE5JgZY7RAy+CqwNaarEac+qtIAaQA/gcA/wgwAFHmmU0FVOuOAAAAAElFTkSuQmCC",
-    "icon_large": "data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3NpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQwIDc5LjE2MDQ1MSwgMjAxNy8wNS8wNi0wMTowODoyMSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1MDNhYTZiMy0zYzEzLTQ5YzEtODNiZi00MThjZWIxM2VhNTIiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RTU2RDNGNTUwNEQ5MTFFODkwODFDMkFFMEM5ODVCOEMiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RTU2RDNGNTQwNEQ5MTFFODkwODFDMkFFMEM5ODVCOEMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChNYWNpbnRvc2gpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6YzBmODQ1MjYtZjE0YS00NzBhLWFiYTMtMjk1ODZkY2U5OTZhIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjUwM2FhNmIzLTNjMTMtNDljMS04M2JmLTQxOGNlYjEzZWE1MiIvPiA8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",
-    "help_online": "https://docs.fortinet.com/document/fortisoar/1.0.2/alienvault-otx/482/alienvault-otx-v1-0-2",
-    "vendor_version": null
+    ]
 }

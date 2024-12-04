@@ -4,9 +4,10 @@
   FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
   Copyright end """
 
-from typing import Dict
-from datetime import datetime
 import json
+from datetime import datetime
+from typing import Dict
+
 from connectors.core.connector import get_logger, ConnectorError
 
 logger = get_logger('AlienVaultOtx')
@@ -17,11 +18,16 @@ def lookup_ioc(client, params, **kwargs):
     try:
         ioc_type = params.get('ioc_type')
         ioc_value = params.get('ioc_value')
+        sections = params.get('sections', [])  # Optional list of sections
 
         if not ioc_type or not ioc_value:
             raise ConnectorError("Both IOC type and value are required")
 
-        return client.get_ioc_details(ioc_type, ioc_value)
+        # Convert comma-separated string to list if needed
+        if isinstance(sections, str):
+            sections = [s.strip() for s in sections.split(',') if s.strip()]
+
+        return client.get_ioc_details(ioc_type, ioc_value, sections or None)
     except Exception as e:
         logger.error(f"Error looking up IOC: {str(e)}")
         raise ConnectorError(str(e))
