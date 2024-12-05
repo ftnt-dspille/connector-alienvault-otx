@@ -18,8 +18,17 @@ class AlienVaultOTXClient:
         self.verify_ssl = config.get('verify_ssl', True)
         self.otx = OTXv2(self.api_key, server=self.server, verify=self.verify_ssl)
 
-    def get_ioc_details(self, ioc_type: str, ioc_value: str, sections: List[str] = None) -> Dict:
-        """Get details for an IOC"""
+    def get_ioc_details(self, ioc_type: str, ioc_value: str, sections: List[str] = None,
+                        remove_pulse_info: bool = False) -> Dict:
+        """
+        Get details for an IOC
+
+        Args:
+            ioc_type: Type of IOC to query
+            ioc_value: Value of the IOC
+            sections: List of sections to query (optional)
+            remove_pulse_info: Whether to remove pulse_info from general section (optional, default False)
+        """
         try:
             ioc_type_enum = IOCType(ioc_type.lower())
             ioc_config = IOC_CONFIG[ioc_type_enum]
@@ -53,6 +62,11 @@ class AlienVaultOTXClient:
                         ioc_value,
                         section
                     )
+
+                    # Remove pulse_info from general section if requested
+                    if remove_pulse_info and section == 'general' and isinstance(result, dict):
+                        result['pulse_info']['pulses'] = ["truncated data"]
+
                     if result:
                         results[section] = result
                 except Exception as e:
