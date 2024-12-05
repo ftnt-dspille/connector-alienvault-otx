@@ -3,12 +3,15 @@
   All rights reserved.
   FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
   Copyright end """
-
+import re
+from ipaddress import ip_address, IPv4Address, IPv6Address
 from typing import Dict, Any, List
+from typing import Tuple, Optional
 
 from connectors.core.connector import get_logger, ConnectorError
 
 from .client import AlienVaultOTXClient
+from .constants import IOCType
 
 logger = get_logger('AlienVaultOtx')
 
@@ -20,11 +23,72 @@ def parse_csv_field(field_value: Any) -> List[str]:
     return field_value or []
 
 
+def detect_ioc_type(value: str) -> Tuple[Optional[IOCType], Optional[str]]:
+    """
+    Detect IOC type from input value
+
+    Args:
+        value: String value to analyze
+
+    Returns:
+        Tuple of (IOCType enum, subtype string) or (None, None) if type cannot be determined
+    """
+    value = value.strip()
+
+    # URL detection
+    url_pattern = r'^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$'
+    if re.match(url_pattern, value, re.I) or value.startswith(('http://', 'https://', 'ftp://')):
+        return IOCType.URL, 'url'
+
+    # IP address detection
+    try:
+        ip = ip_address(value)
+        if isinstance(ip, IPv4Address):
+            return IOCType.IP, 'ipv4'
+        elif isinstance(ip, IPv6Address):
+            return IOCType.IP, 'ipv6'
+    except ValueError:
+        pass
+
+    # File hash detection
+    hash_patterns = {
+        'md5': r'^[a-fA-F0-9]{32}$',
+        'sha1': r'^[a-fA-F0-9]{40}$',
+        'sha256': r'^[a-fA-F0-9]{64}$'
+    }
+
+    for hash_type, pattern in hash_patterns.items():
+        if re.match(pattern, value):
+            return IOCType.FILE_HASH, hash_type
+
+    # Domain/Hostname detection
+    domain_pattern = r'^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$'
+    if re.match(domain_pattern, value):
+        # If it has more than 2 levels, treat as hostname
+        if value.count('.') > 1:
+            return IOCType.HOSTNAME, 'hostname'
+        return IOCType.DOMAIN, 'domain'
+
+    return None, None
+
+
+# Modified lookup_ioc function
 def lookup_ioc(client: AlienVaultOTXClient, params: Dict) -> Dict:
-    """Look up IOC details"""
+    """Look up IOC details with automatic type detection"""
+    ioc_value = params['ioc_value']
     sections = parse_csv_field(params.get('sections'))
 
-    return client.get_ioc_details(params['ioc_type'], params['ioc_value'], sections)
+    detected_type, _ = detect_ioc_type(ioc_value)
+    if not detected_type:
+        raise ConnectorError(f"Could not determine IOC type for value: {ioc_value}")
+    ioc_type = detected_type
+
+    return client.get_ioc_details(
+        ioc_type.value,
+        ioc_value,
+        sections,
+        params.get('remove_pulse_info', True)
+    )
 
 
 def get_all_indicators(client: AlienVaultOTXClient, params: Dict) -> Dict:

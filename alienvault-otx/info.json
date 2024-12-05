@@ -51,22 +51,6 @@
             "annotation": "lookup_ioc",
             "parameters": [
                 {
-                    "title": "IOC Type",
-                    "required": true,
-                    "editable": true,
-                    "visible": true,
-                    "type": "select",
-                    "options": [
-                        "ip",
-                        "domain",
-                        "url",
-                        "file_hash",
-                        "hostname"
-                    ],
-                    "name": "ioc_type",
-                    "description": "Type of IOC to look up"
-                },
-                {
                     "title": "IOC Value",
                     "required": true,
                     "editable": true,
@@ -85,6 +69,17 @@
                     "description": "Optional comma-separated list of sections to query (e.g., 'general,reputation,geo'). If empty, queries all available sections.",
                     "tooltip": "Available sections: ['general', 'reputation', 'geo', 'malware', 'url_list', 'passive_dns']",
                     "placeholder": "general,reputation,geo"
+                },
+                {
+                    "title": "Remove Pulse Info",
+                    "required": false,
+                    "editable": true,
+                    "visible": true,
+                    "type": "checkbox",
+                    "name": "remove_pulse_info",
+                    "value": true,
+                    "description": "Remove pulse information from the general section results",
+                    "tooltip": "If checked, the pulse_info field will be removed from the general section results. This field can be large and may not be needed in some cases."
                 }
             ]
         },

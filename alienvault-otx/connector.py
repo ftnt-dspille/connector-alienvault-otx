@@ -37,13 +37,9 @@ class AlienVaultOTXConnector(Connector):
         """
         Check connection health and credentials
         """
-        connector_info = {
-            "connector_name": self._info_json.get('name'),
-            "connector_version": self._info_json.get('version')
-        }
         try:
             client = AlienVaultOTXClient(config)
-            return _check_health(client, connector_info)
+            return _check_health(client)
         except Exception as err:
             logger.error(f'Error occurred: {str(err)}')
             raise ConnectorError(str(err))

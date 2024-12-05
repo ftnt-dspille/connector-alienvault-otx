@@ -1,0 +1,1365 @@
+{
+  "type": "workflow_collections",
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - AlienVault-OTX - 1.0.3",
+      "description": "Sample playbooks for \"AlienVault-OTX\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
+      "visible": true,
+      "image": null,
+      "recordTags": [
+        "alienvault-otx"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Search Pulses",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Searches for pulses that match the text that you have specified in the input parameters.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/e826e136-3e85-4314-8d2a-6eadb1583701",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Search Pulses",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": {
+                  "page": 1,
+                  "limit": 50
+                },
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "search_pulses",
+                "operationTitle": "Search Pulses",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d8cb01cf-fcfd-45d8-970d-488167ad201b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "e003450a-0fb8-4b80-a76b-39dcac46d5d5",
+                "title": "AlienVault-OTX: Search Pulses",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "e826e136-3e85-4314-8d2a-6eadb1583701"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Search Pulses",
+              "targetStep": "/api/3/workflow_steps/d8cb01cf-fcfd-45d8-970d-488167ad201b",
+              "sourceStep": "/api/3/workflow_steps/e826e136-3e85-4314-8d2a-6eadb1583701",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bd38aca9-a717-4430-ac41-8f78aee401ec"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "0a033136-5c75-4531-83d1-2c8def06e35d",
+          "id": 1031,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Unsubscribe from Pulse",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Unsubscribes from a particular pulse based on the pulse ID that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/fd4b9441-7725-4ad5-ac0c-08691817a9f9",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "5dd2c3ec-e04b-442e-b56f-6571b9a8cf77",
+                "title": "AlienVault-OTX: Unsubscribe from Pulse",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "fd4b9441-7725-4ad5-ac0c-08691817a9f9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Unsubscribe from Pulse",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": [],
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "unsubscribe_pulse",
+                "operationTitle": "Unsubscribe from Pulse",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7d2cd128-aa98-4cac-b1af-fd6a24dad3a7"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Unsubscribe from Pulse",
+              "targetStep": "/api/3/workflow_steps/7d2cd128-aa98-4cac-b1af-fd6a24dad3a7",
+              "sourceStep": "/api/3/workflow_steps/fd4b9441-7725-4ad5-ac0c-08691817a9f9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3d92db0f-f1ce-41d7-877d-29dc486ad448"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "0d874889-3cff-41eb-8997-c6186986b886",
+          "id": 1032,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Create Pulse",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Create new pulse which contains a collection of IOCs targeted at a particular area.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8de59a55-29e7-486c-a929-5b08ecb7e040",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Pulse",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": {
+                  "public": true
+                },
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "create_pulse",
+                "operationTitle": "Create Pulse",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "45ddfc6e-1891-4ece-a60b-c58a59ac611b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "a2f999ed-9f2f-4d94-80f4-2e6bf755b915",
+                "title": "AlienVault-OTX: Create Pulse",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8de59a55-29e7-486c-a929-5b08ecb7e040"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Create Pulse",
+              "targetStep": "/api/3/workflow_steps/45ddfc6e-1891-4ece-a60b-c58a59ac611b",
+              "sourceStep": "/api/3/workflow_steps/8de59a55-29e7-486c-a929-5b08ecb7e040",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3e1a3613-fd31-4723-b03f-c53d74dc4148"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "1550e2bb-be1f-4b0d-b711-309eeebc6633",
+          "id": 1033,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "User Actions",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Allows you to perform actions, such as follow, subscribe, etc for a specified user on the AlienVault-OTX server based on the username that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b7ea4cfd-8bae-428e-b49e-34eaf1fe7886",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "98d835df-180c-4506-abcc-319327ebcef8",
+                "title": "AlienVault-OTX: User Actions",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b7ea4cfd-8bae-428e-b49e-34eaf1fe7886"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "User Actions",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": [],
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "user_action",
+                "operationTitle": "User Actions",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "6faa02c4-2cfc-495d-a7a2-e0af97f438cd"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> User Actions",
+              "targetStep": "/api/3/workflow_steps/6faa02c4-2cfc-495d-a7a2-e0af97f438cd",
+              "sourceStep": "/api/3/workflow_steps/b7ea4cfd-8bae-428e-b49e-34eaf1fe7886",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1eb3d4b0-51a2-4994-a4db-3e03e6504225"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "21402f9a-c531-41ff-a869-18e8e2e8ec22",
+          "id": 1035,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get All Indicators",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Retrieves a list of all indicators based on various parameters such as indicator type and value that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/ca7a088a-c1a7-4231-af8d-4447983aeccf",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get All Indicators",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": {
+                  "page": 1,
+                  "limit": 20,
+                  "export_json": true,
+                  "indicator_type": "IPv4"
+                },
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "get_all_indicators",
+                "operationTitle": "Get All Indicators",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "305f1b67-712e-4742-81b2-656b2f3716ee"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "ff3d2750-b96f-4d61-9c70-2ce46126ec28",
+                "title": "AlienVault-OTX: Get All Indicators",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "ca7a088a-c1a7-4231-af8d-4447983aeccf"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get All Indicators",
+              "targetStep": "/api/3/workflow_steps/305f1b67-712e-4742-81b2-656b2f3716ee",
+              "sourceStep": "/api/3/workflow_steps/ca7a088a-c1a7-4231-af8d-4447983aeccf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ac5d81cd-3a78-4e30-bf88-72b674b87aed"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "5bf5aff1-3bad-4fdd-b2e3-e20464c81097",
+          "id": 1036,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Pulse Details",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Retrieves details about a pulse based on the pulse ID that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/ecdcccdf-1ff5-46aa-8fc7-7c771c0a89d3",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Pulse Details",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": [],
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "get_pulse_details",
+                "operationTitle": "Get Pulse Details",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "aa0b7e9a-c61e-4bf5-a9d7-939993fe2880"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "fa1a9a4d-bd4f-44eb-b158-16f9c1499a3d",
+                "title": "AlienVault-OTX: Get Pulse Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "ecdcccdf-1ff5-46aa-8fc7-7c771c0a89d3"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Pulse Details",
+              "targetStep": "/api/3/workflow_steps/aa0b7e9a-c61e-4bf5-a9d7-939993fe2880",
+              "sourceStep": "/api/3/workflow_steps/ecdcccdf-1ff5-46aa-8fc7-7c771c0a89d3",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "177f586f-f490-4a82-bba9-32fb1359d457"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "5c97df85-f52a-4cc5-9002-7ab78d90ef23",
+          "id": 1037,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Pulse Indicators",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Retrieves a list of all indicators based on the pulse ID that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/4eb15345-64e3-44dd-8bf9-f3bfc10a3b49",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Pulse Indicators",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": {
+                  "page": 1,
+                  "limit": 1000,
+                  "include_inactive": false
+                },
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "get_pulse_indicators",
+                "operationTitle": "Get Pulse Indicators",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "27993551-a4fb-4b8c-8340-f57103e63792"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "b04650d1-ec53-430f-bfb5-6148db24bfee",
+                "title": "AlienVault-OTX: Get Pulse Indicators",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "4eb15345-64e3-44dd-8bf9-f3bfc10a3b49"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Pulse Indicators",
+              "targetStep": "/api/3/workflow_steps/27993551-a4fb-4b8c-8340-f57103e63792",
+              "sourceStep": "/api/3/workflow_steps/4eb15345-64e3-44dd-8bf9-f3bfc10a3b49",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9dc239bb-4293-450a-8c58-13c826ffad12"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "68df3b82-d24d-40e9-9bd7-5fede9666fde",
+          "id": 1038,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Hostname Reputation",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Retrieves the reputation for a specified host based on parameters such as, the hostname that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/14539a34-0d26-4500-b457-1d618ac18c1c",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Hostname Reputation",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": {
+                  "section": "General"
+                },
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "get_hostname_reputation",
+                "operationTitle": "Get Hostname Reputation",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "32fc4257-c623-4149-b2b3-237d6c29d475"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "58741823-3cfb-40c6-aa07-839418a8bd6a",
+                "title": "AlienVault-OTX: Get Hostname Reputation",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "14539a34-0d26-4500-b457-1d618ac18c1c"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Hostname Reputation",
+              "targetStep": "/api/3/workflow_steps/32fc4257-c623-4149-b2b3-237d6c29d475",
+              "sourceStep": "/api/3/workflow_steps/14539a34-0d26-4500-b457-1d618ac18c1c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ccd70655-5b83-428e-8459-52f1f647f6ce"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "75e72156-f2ee-4c81-98f2-f01f051e0877",
+          "id": 1040,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Run Query",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Runs a query that you have specified and fetches data from your AlienVault-OTX instance, based on the input filters.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b32f77a5-e254-44a0-ab7c-03e555a42e89",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Query",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": [],
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "run_query",
+                "operationTitle": "Run Query",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7907dd84-259c-445e-9b0c-2d652201c0da"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "323fb39e-f2bf-4396-86de-44c378840911",
+                "title": "AlienVault-OTX: Run Query",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b32f77a5-e254-44a0-ab7c-03e555a42e89"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Run Query",
+              "targetStep": "/api/3/workflow_steps/7907dd84-259c-445e-9b0c-2d652201c0da",
+              "sourceStep": "/api/3/workflow_steps/b32f77a5-e254-44a0-ab7c-03e555a42e89",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "29d9b513-28e1-4ff1-8ac2-36fd4ab35a52"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "8a3cf839-4ca3-41de-a0d6-8f5ea5787db7",
+          "id": 1041,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "File Hash / Domain / IP / URL > AlienVault OTX > Enrichment (1)",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieve the reputation of indicator of type ‘File Hash / Domain / IP / URL’ using AlienVault OTX",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [
+            "indicator_value",
+            "style_colors"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1733406306,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c85295ae-968b-471c-9683-b6c90486b368",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Compute Alienvault Summary",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "value": "<table class=\"no-border\">\n    <tr>\n        <th colspan=\"2\" class=\"no-background padding-0\">\n            <div class=\"font-size-11 ng-binding padding-bottom-sm\">\n                <h4 style=\"color: orange;\" class=\"body-default-bgcolor margin-bottom-0 padding-bottom-md padding-left-md padding-top-md text-align-left\">\n                    AlienVault OTX Threat Intelligence Summary\n                </h4>\n            </div>\n        </th>\n    </tr>\n    <tr class=\"solid-border\">\n        <td>\n            <table class=\"no-border\">\n                <tr>\n                    <td>\n                        <div small class=\"control-label\">Location</div>\n                        <div class=\"card-container-body margin-left-0\" style=\"width: 150px;\">\n                            <div class=\"body-default-bgcolor card-number font-weight-normal padding-5px padding-left-md font-size-25\" style=\"border-left: 5px solid #2196F3;\">\n                                {{- vars.steps.Get_Reputation_from_AlienVault_OTX.data.geo.country_name|default('Unknown') -}}\n                            </div>\n                        </div>\n                    </td>\n                    <td>\n                        <div small class=\"control-label\">Type</div>\n                        <div class=\"card-container-body margin-left-0\" style=\"width: 150px;\">\n                            <div class=\"body-default-bgcolor card-number font-weight-normal padding-5px padding-left-md font-size-25\" style=\"border-left: 5px solid #2196F3;\">\n                                {{- vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.type|default('Unknown') -}}\n                            </div>\n                        </div>\n                    </td>\n                    <td>\n                        <div small class=\"control-label\">Pulse Count</div>\n                        <div class=\"card-container-body margin-left-0\" style=\"width: 100px;\">\n                            <div class=\"body-default-bgcolor card-number font-weight-normal padding-5px padding-left-md font-size-25\" style=\"border-left: 5px solid #FF5722;\">\n                                {{- vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.count -}}\n                            </div>\n                        </div>\n                    </td>\n                </tr>\n            </table>\n        </td>\n    </tr>\n</table>\n\n{%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation -%}\n<table class=\"margin-top-sm no-border\">\n    <tr class=\"solid-border\">\n        <td style=\"vertical-align: top;\">\n            <div class=\"control-label padding-left-sm padding-bottom-sm\">Validation Results:</div>\n            <table class=\"margin-10 no-border body-default-bgcolor\">\n                {%- for validation in vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation -%}\n                <tr>\n                    <td style=\"width: 30%; padding: 8px;\">\n                        <i class=\"fa fa-check-circle\" style=\"color: #4CAF50;\"></i>\n                        <span style=\"font-size: 11px;\">{{ validation.name }}</span>\n                    </td>\n                    <td style=\"padding: 8px; font-size: 11px;\">\n                        {{ validation.message }}\n                    </td>\n                </tr>\n                {%- endfor -%}\n            </table>\n        </td>\n    </tr>\n</table>\n{%- endif -%}\n\n{%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.pulses -%}\n<table class=\"margin-top-sm no-border\">\n    <tr class=\"solid-border\">\n        <td style=\"vertical-align: top;\">\n            <div class=\"control-label padding-left-sm padding-bottom-sm\">Pulse Information:</div>\n            <table class=\"margin-10 no-border body-default-bgcolor\">\n                {%- for pulse in vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.pulses -%}\n                {%- if pulse != \"truncated data\" -%}\n                <tr>\n                    <td style=\"padding: 8px;\">\n                        <div style=\"font-size: 12px; font-weight: bold;\">{{ pulse.name }}</div>\n                        <div style=\"font-size: 11px; margin-top: 5px;\">{{ pulse.description }}</div>\n                        {%- if pulse.tags -%}\n                        <div style=\"font-size: 11px; margin-top: 5px;\">\n                        {%- set tags = {'Tags': pulse.tags | join(\", \")} -%}\n                         {{tags | json2html}}\n                        </div>\n                         {%- endif -%}\n                    </td>\n                </tr>\n                {%- endif -%}\n                {%- endfor -%}\n            </table>\n        </td>\n    </tr>\n</table>\n{%- endif -%}\n{%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.analysis.analysis.info.results -%}\n<table class=\"margin-top-sm no-border\">\n    <tr class=\"solid-border\">\n        <td style=\"vertical-align: top;\">\n            <div class=\"control-label padding-left-sm padding-bottom-sm\">File Analysis:</div>\n            <table class=\"margin-10 no-border body-default-bgcolor\">\n                <tr>\n                    <td style=\"padding: 8px;\">\n                        <div style=\"font-size: 11px;\"><strong>MD5:</strong> {{ vars.steps.Get_Reputation_from_AlienVault_OTX.data.analysis.analysis.info.results.md5 }}</div>\n                        <div style=\"font-size: 11px;\"><strong>SHA1:</strong> {{ vars.steps.Get_Reputation_from_AlienVault_OTX.data.analysis.analysis.info.results.sha1 }}</div>\n                        <div style=\"font-size: 11px;\"><strong>SHA256:</strong> {{ vars.steps.Get_Reputation_from_AlienVault_OTX.data.analysis.analysis.info.results.sha256 }}</div>\n                        <div style=\"font-size: 11px;\"><strong>File Class:</strong> {{ vars.steps.Get_Reputation_from_AlienVault_OTX.data.analysis.analysis.info.results.file_class }}</div>\n                        <div style=\"font-size: 11px;\"><strong>SSDeep:</strong> {{ vars.steps.Get_Reputation_from_AlienVault_OTX.data.analysis.analysis.info.results.ssdeep }}</div>\n                    </td>\n                </tr>\n            </table>\n        </td>\n    </tr>\n</table>\n{%- endif -%}\n\n"
+                },
+                "version": "3.4.0",
+                "connector": "cyops_utilities",
+                "operation": "format_richtext",
+                "operationTitle": "Utils: Format as RichText (Markdown)",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "460",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "18cc39bb-f9d8-4d93-bb2c-09c46c2009a9"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Configuration",
+              "description": null,
+              "arguments": {
+                "good_score": "0",
+                "useMockOutput": "{{globalVars.Demo_mode}}",
+                "indicator_value": "{{vars.input.params['indicator_value']}}",
+                "malicious_score": "2",
+                "suspicious_score": "1",
+                "enrichment_summary": "{}",
+                "is_reputation_found": "false"
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e222c3e7-9812-4dea-8764-c773819433c5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Copy of Return Output Data",
+              "description": null,
+              "arguments": {
+                "verdict": "{%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation and vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation|selectattr('name', 'equalto', 'Known False Positive')|list|length > 0 -%}\n    {{\"Good\"}}\n{%- elif vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.count > 2 -%}\n    {{\"Malicious\"}}\n{%- elif vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.count == 1 -%}\n    {{\"Suspicious\"}}\n{%- else -%}\n    {{\"No Reputation Available\"}}\n{%- endif -%}",
+                "cti_name": "AlienVaultOTX",
+                "cti_score": "{{vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.reputation}}",
+                "source_data": "{\"AlienVaultOTX\": {{vars.steps.Get_Reputation_from_AlienVault_OTX.data}} }",
+                "enrichment_summary": "<table style=\"border-collapse: collapse; width: 100%; margin: 0; background-color: transparent;\">\n    <tr>\n        <th colspan=\"6\" style=\"background-color: transparent; padding: 0;\">\n            <div style=\"padding-bottom: 10px; font-size: 11px;\">\n                <h4 style=\"color: #2196F3; background-color: transparent; margin-bottom: 0; padding: 15px 0 15px 15px; text-align: left;\">\n                    AlienVault OTX Threat Intelligence Assessment\n                </h4>\n            </div>\n        </th>\n    </tr>\n    <tr style=\"border: 1px solid #2d3747; background-color: #1e2633;\">\n        <td style=\"padding: 10px;\">\n            <div style=\"color: #8fa5b7; font-size: 12px; margin-bottom: 5px; padding-left: 15px;\">Reputation</div>\n            <div style=\"margin: 10px; min-height: 50px; width: 100px;\">\n                <div style=\"background-color: #2d3747; font-weight: 500; min-height: 45px; padding-left: 15px; border-left: 5px solid {% if vars.steps.Get_Reputation_from_AlienVault_OTX.data.reputation.reputation == 0 %}#FFA500{% else %}#FF0000{% endif %}; padding: 11px; font-size: 18px; color: #ffffff;\">\n                    {{vars.steps.Get_Reputation_from_AlienVault_OTX.data.reputation.reputation|default('N/A')}}\n                </div>\n            </div>\n        </td>\n        <td style=\"padding: 10px;\">\n            <div style=\"color: #8fa5b7; font-size: 12px; margin-bottom: 5px; padding-left: 15px;\">Location</div>\n            <div style=\"margin: 10px; min-height: 50px;\">\n                <div style=\"background-color: #2d3747; font-weight: 500; min-height: 45px; text-transform: capitalize; padding: 13px; border: 1px solid #3d4757; font-size: 15px; color: #ffffff;\">\n                    {{vars.steps.Get_Reputation_from_AlienVault_OTX.data.geo.country_name|default('Unknown')}}\n                </div>\n            </div>\n        </td>\n        <td style=\"padding: 10px;\">\n            <div style=\"color: #8fa5b7; font-size: 12px; margin-bottom: 5px; padding-left: 15px;\">Type</div>\n            <div style=\"margin: 10px; min-height: 50px;\">\n                <div style=\"background-color: #2d3747; font-weight: 500; min-height: 45px; text-transform: capitalize; padding: 13px; border: 1px solid #3d4757; font-size: 15px; color: #ffffff;\">\n                    {{vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.type|default('Unknown')}}\n                </div>\n            </div>\n        </td>\n    </tr>\n</table>\n\n{%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation -%}\n<table style=\"border-collapse: collapse; width: 100%; margin-top: 20px; background-color: transparent;\">\n    <tr>\n        <th colspan=\"2\" style=\"background-color: transparent; padding: 0;\">\n            <div style=\"padding-bottom: 10px; font-size: 11px;\">\n                <h4 style=\"color: #2196F3; background-color: transparent; margin-bottom: 0; padding: 15px 0 15px 15px; text-align: left;\">\n                    Validation Results\n                </h4>\n            </div>\n        </th>\n    </tr>\n    <tr style=\"border: 1px solid #2d3747; background-color: #1e2633;\">\n        <td style=\"padding: 15px;\">\n            <div style=\"color: #8fa5b7; font-size: 12px; margin-bottom: 10px;\">Domain Validation:</div>\n            <table style=\"width: 100%; border-collapse: collapse; background-color: transparent;\">\n                {%- for validation in vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation -%}\n                <tr style=\"background-color: #2d3747; margin-bottom: 2px;\">\n                    <td style=\"width: 30%; padding: 8px;\">\n                        <i class=\"fa fa-check-circle\" style=\"color: #4CAF50;\"></i>\n                        <span style=\"font-size: 11px; color: #ffffff;\">{{ validation.name }}</span>\n                    </td>\n                    <td style=\"padding: 8px; font-size: 11px; color: #8fa5b7;\">\n                        {{ validation.message }}\n                    </td>\n                </tr>\n                {%- endfor -%}\n            </table>\n        </td>\n    </tr>\n</table>\n{%- endif -%}\n\n{%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.count > 0 -%}\n<table style=\"border-collapse: collapse; width: 100%; margin-top: 20px; background-color: transparent;\">\n    <tr>\n        <th colspan=\"2\" style=\"background-color: transparent; padding: 0;\">\n            <div style=\"padding-bottom: 10px; font-size: 11px;\">\n                <h4 style=\"color: #2196F3; background-color: transparent; margin-bottom: 0; padding: 15px 0 15px 15px; text-align: left;\">\n                    Threat Intelligence Details\n                </h4>\n            </div>\n        </th>\n    </tr>\n    <tr style=\"border: 1px solid #2d3747; background-color: #1e2633;\">\n        <td style=\"padding: 15px;\">\n            <div style=\"color: #8fa5b7; font-size: 12px; margin-bottom: 10px;\">Intelligence Summary:</div>\n            <table style=\"width: 100%; border-collapse: collapse; background-color: transparent;\">\n                <tr style=\"background-color: #2d3747;\">\n                    <td style=\"padding: 15px;\">\n                        <div style=\"margin-left: 0; width: 150px;\">\n                            <div style=\"background-color: transparent; font-weight: normal; padding: 5px 0 5px 15px; font-size: 25px; border-left: 5px solid #FF5722; color: #ffffff;\">\n                                {{ vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.count }}\n                            </div>\n                            <div style=\"font-size: 11px; color: #8fa5b7;\">Pulse Count</div>\n                        </div>\n                    </td>\n                </tr>\n                {%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.related.alienvault.malware_families -%}\n                <tr style=\"background-color: #2d3747; margin-top: 2px;\">\n                    <td style=\"padding: 15px;\">\n                        <div style=\"color: #8fa5b7; font-size: 12px; margin-bottom: 5px;\">Associated Malware Families:</div>\n                        <div style=\"font-size: 11px; color: #ffffff;\">\n                            {{ vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.related.alienvault.malware_families | join(\", \") }}\n                        </div>\n                    </td>\n                </tr>\n                {%- endif -%}\n            </table>\n        </td>\n    </tr>\n</table>\n{%- endif -%}"
+              },
+              "status": null,
+              "top": "620",
+              "left": "420",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "09cfe54a-756b-44f0-9c3c-7f287aa7e0ed"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get_Reputation_from_AlienVault_OTX",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "4065097f-1e05-4be1-ae7a-430217c9d58f",
+                "params": {
+                  "ioc_type": "ip",
+                  "sections": "",
+                  "ioc_value": "{{vars.input.params['indicator_value']}}",
+                  "remove_pulse_info": false
+                },
+                "version": "1.0.3",
+                "connector": "alienvault-otx",
+                "operation": "lookup_ioc",
+                "operationTitle": "Lookup IOC",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "300",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9e6220b5-71b5-4f32-b704-a78d60cd6d24"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Return Output Data",
+              "description": null,
+              "arguments": {
+                "verdict": "{%- if vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation and vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.validation|selectattr('name', 'equalto', 'Known False Positive')|list|length > 0 -%}\n    {{\"Good\"}}\n{%- elif vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.count > 2 -%}\n    {{\"Malicious\"}}\n{%- elif vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.pulse_info.count == 1 -%}\n    {{\"Suspicious\"}}\n{%- else -%}\n    {{\"No Reputation Available\"}}\n{%- endif -%}",
+                "cti_name": "AlienVaultOTX",
+                "cti_score": "{{vars.steps.Get_Reputation_from_AlienVault_OTX.data.general.reputation}}",
+                "source_data": "{\"AlienVaultOTX\": {{vars.steps.Get_Reputation_from_AlienVault_OTX.data}} }",
+                "enrichment_summary": "{{vars.steps.Compute_Alienvault_Summary.data['formatted_string']}}"
+              },
+              "status": null,
+              "top": "620",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "52889e15-22a6-4a24-989f-85dca48866dd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "c85295ae-968b-471c-9683-b6c90486b368"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Compute Alienvault Summary -> Return Output Data",
+              "targetStep": "/api/3/workflow_steps/52889e15-22a6-4a24-989f-85dca48866dd",
+              "sourceStep": "/api/3/workflow_steps/18cc39bb-f9d8-4d93-bb2c-09c46c2009a9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0bca769e-eda6-4f18-a288-4a8260eb23f2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configuration -> Get IP Reputation",
+              "targetStep": "/api/3/workflow_steps/9e6220b5-71b5-4f32-b704-a78d60cd6d24",
+              "sourceStep": "/api/3/workflow_steps/e222c3e7-9812-4dea-8764-c773819433c5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6d119c1f-195c-44b4-941e-39539372b2a7"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get_Reputation_from_AlienVault_OTX -> Compute Alienvault Summary",
+              "targetStep": "/api/3/workflow_steps/18cc39bb-f9d8-4d93-bb2c-09c46c2009a9",
+              "sourceStep": "/api/3/workflow_steps/9e6220b5-71b5-4f32-b704-a78d60cd6d24",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c840b295-0a02-463a-ba82-d8c8fcba6387"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Configuration",
+              "targetStep": "/api/3/workflow_steps/e222c3e7-9812-4dea-8764-c773819433c5",
+              "sourceStep": "/api/3/workflow_steps/c85295ae-968b-471c-9683-b6c90486b368",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c914085a-640a-4195-8899-9da31c1c7cd9"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "99fb6b72-561f-48aa-ba6f-4d2c9aa4804e",
+          "id": 1042,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Domain_Enrichment",
+            "FileHash_Enrichment",
+            "IP_Enrichment",
+            "Subroutine",
+            "URL_Enrichment"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Related Pulses",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Retrieves a list of pulses that share an indicator with the pulse that you have specified using the pulse ID.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c385d9cf-9a0b-4811-bc93-684721588857",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Related Pulses",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": {
+                  "page_number": 1
+                },
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "get_shared_indicator_pulses",
+                "operationTitle": "Get Related Pulses",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b791874c-ca61-470b-b55d-7ea3b17ac998"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "05e247ec-432a-496e-b5a4-bf4f234e024f",
+                "title": "AlienVault-OTX: Get Related Pulses",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "c385d9cf-9a0b-4811-bc93-684721588857"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Related Pulses",
+              "targetStep": "/api/3/workflow_steps/b791874c-ca61-470b-b55d-7ea3b17ac998",
+              "sourceStep": "/api/3/workflow_steps/c385d9cf-9a0b-4811-bc93-684721588857",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4e7b43cd-2cad-492c-8d97-9dc4538af8d8"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "b013ebc2-2cbc-40c4-bfb1-99323fd45b11",
+          "id": 1043,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Subscribed Pulses",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Retrieves a list of all subscribed pulses based on various parameters such as datetime that you have specified..",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3184a1e2-1d2e-48e4-b514-3fd63c221367",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Subscribed Pulses",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": {
+                  "page": 1,
+                  "limit": 20
+                },
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "get_subscribed_pulses",
+                "operationTitle": "Get Subscribed Pulses",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "fd30216f-103b-41d7-8a89-6547760052c2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "ad239620-fee6-4930-bd08-0ca8826d1450",
+                "title": "AlienVault-OTX: Get Subscribed Pulses",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "3184a1e2-1d2e-48e4-b514-3fd63c221367"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Subscribed Pulses",
+              "targetStep": "/api/3/workflow_steps/fd30216f-103b-41d7-8a89-6547760052c2",
+              "sourceStep": "/api/3/workflow_steps/3184a1e2-1d2e-48e4-b514-3fd63c221367",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "22935fa0-69ef-4bd3-a7c3-167c1b9ed28c"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "b4deedb1-51bc-43ed-8e75-9f8149b2eca7",
+          "id": 1044,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Subscribe to Pulse",
+          "aliasName": null,
+          "tag": "#AlienVault-OTX",
+          "description": "Subscribes to a particular pulse based on the pulse ID that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": null,
+          "collection": "/api/3/workflow_collections/91dfde9a-bbca-4679-a867-c145a47a828a",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/ff1e9fd5-37ef-47a6-8917-0e099a63611f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "a6ca78f8-b566-4918-b081-10428b1736cb",
+                "title": "AlienVault-OTX: Subscribe to Pulse",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "20",
+              "left": "20",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "ff1e9fd5-37ef-47a6-8917-0e099a63611f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Subscribe to Pulse",
+              "description": null,
+              "arguments": {
+                "name": "AlienVault-OTX",
+                "config": "''",
+                "params": [],
+                "version": "1.0.2",
+                "connector": "alienvault-otx",
+                "operation": "subscribe_pulse",
+                "operationTitle": "Subscribe to Pulse",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "188",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b1b7fbc6-e43d-4fbb-94dc-f3552e730982"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Subscribe to Pulse",
+              "targetStep": "/api/3/workflow_steps/b1b7fbc6-e43d-4fbb-94dc-f3552e730982",
+              "sourceStep": "/api/3/workflow_steps/ff1e9fd5-37ef-47a6-8917-0e099a63611f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0e5e78c4-8438-4f64-838f-36bffdc56152"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "c74eae0d-d217-4926-b1c9-2357fd3cc141",
+          "id": 1045,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "alienvault-otx"
+          ]
+        }
+      ]
+    }
+  ],
+  "exported_tags": [
+    "alienvault-otx",
+    "Domain_Enrichment",
+    "FileHash_Enrichment",
+    "IP_Enrichment",
+    "Subroutine",
+    "URL_Enrichment"
+  ]
+}

@@ -1,4 +1,5 @@
 from enum import Enum
+
 from OTXv2 import IndicatorTypes
 from connectors.core.connector import get_logger
 
@@ -21,15 +22,37 @@ IOC_CONFIG = {
             'ipv4': IndicatorTypes.IPv4,
             'ipv6': IndicatorTypes.IPv6
         },
-        'sections': ['general', 'reputation', 'geo', 'malware', 'url_list', 'passive_dns']
+        'sections': [
+            "general",
+            "geo",
+            "reputation",
+            "url_list",
+            "passive_dns",
+            "malware",
+            "nids_list",
+            "http_scans"
+        ]
     },
     IOCType.DOMAIN: {
         'types': {'domain': IndicatorTypes.DOMAIN},
-        'sections': ['general', 'malware', 'geo', 'passive_dns', 'url_list', 'whois']
+        'sections': [
+            "general",
+            "geo",
+            "url_list",
+            "passive_dns",
+            "malware",
+            "whois",
+            "http_scans"
+        ],
     },
     IOCType.URL: {
         'types': {'url': IndicatorTypes.URL},
-        'sections': ['general', 'url_list']
+        'sections': [
+            "general",
+            "url_list",
+            "http_scans",
+            "screenshot"
+        ]
     },
     IOCType.FILE_HASH: {
         'types': {
@@ -41,6 +64,14 @@ IOC_CONFIG = {
     },
     IOCType.HOSTNAME: {
         'types': {'hostname': IndicatorTypes.HOSTNAME},
-        'sections': ['general', 'malware', 'geo', 'passive_dns', 'url_list']
+        'sections': [
+            "general",
+            "geo",
+            "url_list",
+            "passive_dns",
+            "malware",
+            "whois",
+            "http_scans"
+        ]
     }
 }
