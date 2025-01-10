@@ -11,15 +11,16 @@
     "configuration": {
         "fields": [
             {
-                "title": "Server URL",
+                "title": "Server Address",
+                "tooltip": "Address of the AlienVault-OTX server",
+                "placeholder": "e.g https://otx.alienvault.com",
                 "required": true,
                 "editable": true,
                 "visible": true,
                 "type": "text",
                 "name": "url",
                 "value": "https://otx.alienvault.com",
-                "description": "URL of the AlienVault OTX server",
-                "placeholder": "https://otx.alienvault.com"
+                "description": "Address of the AlienVault-OTX server to which you will connect and perform the automated operations."
             },
             {
                 "title": "API Key",
@@ -28,7 +29,7 @@
                 "visible": true,
                 "type": "password",
                 "name": "api_key",
-                "description": "API key for authenticating with AlienVault OTX"
+                "description": "API key configured for your account to access the AlienVault-OTX server."
             },
             {
                 "title": "Verify SSL",
@@ -38,7 +39,7 @@
                 "type": "checkbox",
                 "name": "verify_ssl",
                 "value": true,
-                "description": "Verify SSL certificate when making HTTPS requests"
+                "description": "Specifies whether the SSL certificate for the server is to be verified or not.By default, this option is set as True."
             }
         ]
     },
